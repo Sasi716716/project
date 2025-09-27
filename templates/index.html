@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscribe to a Plan</title>
+    <!-- PyScript CSS & JS -->
+
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .subscription-section {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: #f4f4f4;
+            flex: 1;
+        }
+
+        .subscription-section h2 {
+            margin-bottom: 10px;
+            font-size: 28px;
+            color: #333;
+        }
+
+        .subscription-section p {
+            margin-bottom: 20px;
+            font-size: 16px;
+            color: #666;
+        }
+
+        .subscription-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .subscription-form input,
+        .subscription-form select {
+            padding: 12px;
+            width: 300px;
+            max-width: 90%;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .subscription-form button {
+            padding: 12px 24px;
+            font-size: 16px;
+            background-color: #28a745;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .subscription-form button:hover {
+            background-color: #218838;
+        }
+
+        .subscription-form button:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+        }
+
+        .plan-details {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .plan {
+            background: #fff;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            width: 200px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .plan:hover {
+            transform: scale(1.05);
+        }
+
+        .plan h3 {
+            margin: 0 0 10px;
+            color: #333;
+        }
+
+        .plan p {
+            margin: 5px 0;
+            font-size: 15px;
+            color: #555;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+            margin-top: auto;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .message {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="subscription-section">
+        <h2>Choose Your Plan & Subscribe</h2>
+        <p>Subscribe and unlock premium features with the plan that suits you best.</p>
+
+        <!-- Button to toggle plan visibility -->
+        <button id="openAllPlansBtn">Open All Plans</button>
+
+        <!-- Plan Details -->
+        <div class="plan-details" id="plansContainer" style="display: none;">
+            <div class="plan" id="basicPlan">
+                <h3>Basic</h3>
+                <p>$5/month</p>
+                <p>✓ Email Updates</p>
+            </div>
+            <div class="plan" id="proPlan">
+                <h3>Pro</h3>
+                <p>$15/month</p>
+                <p>✓ All Basic Features</p>
+                <p>✓ Monthly Reports</p>
+            </div>
+            <div class="plan" id="premiumPlan">
+                <h3>Premium</h3>
+                <p>$30/month</p>
+                <p>✓ Everything in Pro</p>
+                <p>✓ Priority Support</p>
+            </div>
+        </div>
+
+        <br>
+
+        <!-- Subscription Form -->
+        <form class="subscription-form" id="subscribeForm">
+            <input type="email" name="email" id="subscriberEmail" placeholder="Enter your email" required>
+            <select name="plan" id="planSelect" required>
+                <option value="" disabled selected>Select a plan</option>
+                <option value="Basic">Basic - $5/month</option>
+                <option value="Pro">Pro - $15/month</option>
+                <option value="Premium">Premium - $30/month</option>
+            </select>
+            <button type="submit">Send Verification Code</button>
+            <br>
+            <input type="text" id="verificationCodeInput" placeholder="Enter verification code" style="display:none;">
+            <button type="button" id="verifyBtn" style="display:none;">Verify Code</button>
+
+            <div id="message" class="message"></div>
+        </form>
+    </div>
+
+    <footer>
+        <hr>
+        <p>&copy; 2025 Your Company Name. All rights reserved.</p>
+        <p><a href="about.html">About</a> |
+            <a href="services.html">Services</a> |
+            <a href="privacy-policy.html">Privacy Policy</a> |
+            <a href="contact.html">Contact Us</a>
+        </p>
+        <p>📞 7729871671 | 📧 sasikumar88868@gmail.com</p>
+    </footer>
+
+    <script>
+        let generatedCode = null;
+
+        // Toggle plans
+        document.getElementById('openAllPlansBtn').addEventListener('click', function () {
+            const plans = document.getElementById('plansContainer');
+            if (plans.style.display === 'none' || plans.style.display === '') {
+                plans.style.display = 'flex';
+                this.textContent = 'Close All Plans';
+            } else {
+                plans.style.display = 'none';
+                this.textContent = 'Open All Plans';
+            }
+        });
+
+        // Handle form submission
+        document.getElementById('subscribeForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById('subscriberEmail').value.trim();
+            const plan = document.getElementById('planSelect').value;
+
+            if (!email || !plan || !email.includes('@')) {
+                showMessage('Please enter a valid email and select a plan.', 'error');
+                return;
+            }
+
+            // Generate 6-digit code
+            generatedCode = Math.floor(100000 + Math.random() * 900000);
+
+            // ✅ Show only generic message, not the actual code
+            showMessage(`A verification code has been sent to ${email}. Please check your inbox.`, 'success');
+
+            // Show verification UI
+            document.getElementById('verificationCodeInput').style.display = 'block';
+            document.getElementById('verifyBtn').style.display = 'inline-block';
+
+            console.log("Generated code:", generatedCode); // Code only in console
+        });
+
+        // Handle code verification
+        document.getElementById('verifyBtn').addEventListener('click', function () {
+            const inputCode = document.getElementById('verificationCodeInput').value.trim();
+
+            if (inputCode === String(generatedCode)) {
+                showMessage('✅ Verification successful! Thank you for subscribing.', 'success');
+                document.getElementById('verificationCodeInput').style.display = 'none';
+                this.style.display = 'none';
+            } else {
+                showMessage('❌ Incorrect code. Please try again.', 'error');
+            }
+        });
+
+        // Show message helper
+        function showMessage(text, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = 'block';
+        }
+    </script>
+</body>
+
+</html>
